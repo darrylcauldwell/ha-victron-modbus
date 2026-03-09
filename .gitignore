@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+.venv/
+.pytest_cache/
+.env
+.env.*
+*.p8
+*.p12
+*.pem
+*.key
+credentials.json
+serviceAccountKey.json
+api_key.json

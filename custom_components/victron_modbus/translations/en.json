@@ -1,0 +1,74 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect to Victron System",
+        "description": "Enter the IP address and port of your Victron Cerbo GX with Modbus TCP enabled.",
+        "data": {
+          "host": "Host",
+          "port": "Port"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Cannot connect to Cerbo GX",
+      "timeout": "Connection timed out",
+      "no_devices": "No Victron devices found",
+      "unknown": "Unexpected error"
+    },
+    "abort": {
+      "already_configured": "This Victron system is already configured"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Victron Modbus Options",
+        "data": {
+          "update_interval": "Update interval (seconds)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "system_battery_voltage": { "name": "Battery voltage" },
+      "system_battery_current": { "name": "Battery current" },
+      "system_battery_power": { "name": "Battery power" },
+      "system_battery_soc": { "name": "Battery SOC" },
+      "system_battery_state": { "name": "Battery state" },
+      "system_pv_power": { "name": "PV power" },
+      "system_grid_power_l1": { "name": "Grid power L1" },
+      "system_ac_consumption_l1": { "name": "AC consumption L1" },
+      "solar_charger_state": { "name": "Charger state" },
+      "solar_pv_voltage": { "name": "PV voltage" },
+      "solar_pv_current": { "name": "PV current" },
+      "solar_pv_power": { "name": "PV power" },
+      "solar_yield_today": { "name": "Yield today" },
+      "solar_max_charge_power_today": { "name": "Max charge power today" },
+      "solar_battery_voltage": { "name": "Battery voltage" },
+      "solar_battery_current": { "name": "Battery current" },
+      "vebus_ac_input_voltage": { "name": "AC input voltage" },
+      "vebus_ac_input_current": { "name": "AC input current" },
+      "vebus_ac_input_frequency": { "name": "AC input frequency" },
+      "vebus_ac_input_power": { "name": "AC input power" },
+      "vebus_ac_output_voltage": { "name": "AC output voltage" },
+      "vebus_ac_output_current": { "name": "AC output current" },
+      "vebus_ac_output_frequency": { "name": "AC output frequency" },
+      "vebus_ac_output_power": { "name": "AC output power" },
+      "vebus_state": { "name": "VE.Bus state" },
+      "vebus_battery_voltage": { "name": "Battery voltage" },
+      "vebus_battery_current": { "name": "Battery current" },
+      "vebus_battery_temperature": { "name": "Battery temperature" },
+      "vebus_battery_soc": { "name": "Battery SOC" },
+      "vebus_dc_power": { "name": "DC power" }
+    }
+  },
+  "exceptions": {
+    "connection_error": { "message": "Cannot connect to Victron system" },
+    "timeout_error": { "message": "Connection to Victron system timed out" },
+    "no_devices": { "message": "No Victron devices found" },
+    "modbus_error": { "message": "Modbus error: {error}" },
+    "update_error": { "message": "Error updating data: {error}" }
+  }
+}
