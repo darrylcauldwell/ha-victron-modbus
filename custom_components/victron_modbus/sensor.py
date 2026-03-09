@@ -20,7 +20,6 @@ from homeassistant.const import (
     UnitOfEnergy,
     UnitOfFrequency,
     UnitOfPower,
-    UnitOfTemperature,
 )
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
@@ -303,16 +302,6 @@ VEBUS_SENSORS: tuple[VictronSensorDescription, ...] = (
         value_fn=lambda d: d.vebus.battery_current if d.vebus else None,
     ),
     VictronSensorDescription(
-        key="vebus_battery_temperature",
-        translation_key="vebus_battery_temperature",
-        native_unit_of_measurement=UnitOfTemperature.CELSIUS,
-        device_class=SensorDeviceClass.TEMPERATURE,
-        state_class=SensorStateClass.MEASUREMENT,
-        suggested_display_precision=1,
-        device_type="vebus",
-        value_fn=lambda d: d.vebus.battery_temperature if d.vebus else None,
-    ),
-    VictronSensorDescription(
         key="vebus_battery_soc",
         translation_key="vebus_battery_soc",
         native_unit_of_measurement=PERCENTAGE,
@@ -320,15 +309,6 @@ VEBUS_SENSORS: tuple[VictronSensorDescription, ...] = (
         state_class=SensorStateClass.MEASUREMENT,
         device_type="vebus",
         value_fn=lambda d: d.vebus.battery_soc if d.vebus else None,
-    ),
-    VictronSensorDescription(
-        key="vebus_dc_power",
-        translation_key="vebus_dc_power",
-        native_unit_of_measurement=UnitOfPower.WATT,
-        device_class=SensorDeviceClass.POWER,
-        state_class=SensorStateClass.MEASUREMENT,
-        device_type="vebus",
-        value_fn=lambda d: d.vebus.dc_power if d.vebus else None,
     ),
 )
 

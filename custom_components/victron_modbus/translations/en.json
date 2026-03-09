@@ -59,9 +59,7 @@
       "vebus_state": { "name": "VE.Bus state" },
       "vebus_battery_voltage": { "name": "Battery voltage" },
       "vebus_battery_current": { "name": "Battery current" },
-      "vebus_battery_temperature": { "name": "Battery temperature" },
-      "vebus_battery_soc": { "name": "Battery SOC" },
-      "vebus_dc_power": { "name": "DC power" }
+      "vebus_battery_soc": { "name": "Battery SOC" }
     }
   },
   "exceptions": {

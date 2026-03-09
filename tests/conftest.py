@@ -73,9 +73,7 @@ MOCK_VEBUS_DATA = VEBusData(
     vebus_state=9,
     battery_voltage=26.5,
     battery_current=-8.0,
-    battery_temperature=22.5,
     battery_soc=78.0,
-    dc_power=-200,
 )
 
 MOCK_VICTRON_DATA = VictronData(

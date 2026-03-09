@@ -23,11 +23,11 @@ from .conftest import MOCK_VICTRON_DATA
 
 
 def test_sensor_count():
-    """Verify total sensor count matches plan (30)."""
+    """Verify total sensor count (28: 8 system + 8 solar + 12 VE.Bus)."""
     assert len(SYSTEM_SENSORS) == 8
     assert len(SOLAR_CHARGER_SENSORS) == 8
-    assert len(VEBUS_SENSORS) == 14
-    assert len(ALL_SENSOR_DESCRIPTIONS) == 30
+    assert len(VEBUS_SENSORS) == 12
+    assert len(ALL_SENSOR_DESCRIPTIONS) == 28
 
 
 def test_all_sensors_have_unique_keys():
@@ -110,8 +110,8 @@ def test_specific_vebus_values():
     data = MOCK_VICTRON_DATA
     value_map = {s.key: s.value_fn(data) for s in VEBUS_SENSORS}
     assert value_map["vebus_ac_input_voltage"] == 240.1
-    assert value_map["vebus_battery_temperature"] == 22.5
-    assert value_map["vebus_dc_power"] == -200
+    assert value_map["vebus_battery_soc"] == 78.0
+    assert value_map["vebus_battery_voltage"] == 26.5
     assert value_map["vebus_state"] == 9
 
 
@@ -120,7 +120,7 @@ async def test_sensor_entities_created(
     mock_victron_client: AsyncMock,
     mock_config_entry,
 ) -> None:
-    """Test that all 30 sensor entities are created."""
+    """Test that all 28 sensor entities are created."""
     await hass.config_entries.async_setup(mock_config_entry.entry_id)
     await hass.async_block_till_done()
 
@@ -129,7 +129,7 @@ async def test_sensor_entities_created(
         entity_reg, mock_config_entry.entry_id
     )
 
-    assert len(entities) == 30
+    assert len(entities) == 28
 
 
 async def test_device_registry_hierarchy(
