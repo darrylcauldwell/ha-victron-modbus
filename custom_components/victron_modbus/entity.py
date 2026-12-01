@@ -37,6 +37,6 @@ class VictronModbusEntity(CoordinatorEntity[VictronModbusCoordinator]):
             model=device_model,
         )
         if via_device_id is not None:
-            device_info["via_device"] = (DOMAIN, via_device_id)
+            device_info["via_device_id"] = via_device_id
 
         self._attr_device_info = device_info

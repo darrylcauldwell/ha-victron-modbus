@@ -136,10 +136,14 @@ async def test_device_registry_hierarchy(
     hass: HomeAssistant,
     mock_victron_client: AsyncMock,
     mock_config_entry,
+    caplog: pytest.LogCaptureFixture,
 ) -> None:
     """Test that 3 devices are created with parent/child hierarchy."""
     await hass.config_entries.async_setup(mock_config_entry.entry_id)
     await hass.async_block_till_done()
+
+    # Linking by identifier (`via_device`) stops working in HA 2027.8.
+    assert "deprecated `via_device`" not in caplog.text
 
     device_reg = dr.async_get(hass)
     devices = dr.async_entries_for_config_entry(
@@ -153,7 +157,7 @@ async def test_device_registry_hierarchy(
     assert "MPPT Solar Charger" in device_names
     assert "VE.Bus Inverter" in device_names
 
-    # Check parent/child: system is parent, others have via_device
+    # Check parent/child: system is parent, others link to it
     system_device = next(d for d in devices if d.name == "Victron System")
     child_devices = [d for d in devices if d.name != "Victron System"]
     for child in child_devices:

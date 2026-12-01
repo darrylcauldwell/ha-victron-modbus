@@ -22,9 +22,11 @@ from homeassistant.const import (
     UnitOfPower,
 )
 from homeassistant.core import HomeAssistant
+from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 from homeassistant.helpers.typing import StateType
 
+from .const import DOMAIN
 from .coordinator import VictronModbusConfigEntry, VictronModbusCoordinator
 from .entity import VictronModbusEntity
 
@@ -335,8 +337,22 @@ async def async_setup_entry(
     # Determine which device types were discovered
     discovered_types = {d.device_type for d in runtime_data.devices}
 
-    # System device ID is the parent for via_device
-    system_device_id = f"{entry_id}_system_100"
+    # Registered up front because the MPPT and VE.Bus devices link to it by its
+    # registry id, which only exists once it is registered.
+    system_device_id: str | None = None
+    if "system" in discovered_types:
+        suffix, name, model, _ = DEVICE_TYPE_INFO["system"]
+        system_device_id = (
+            dr.async_get(hass)
+            .async_get_or_create(
+                config_entry_id=entry_id,
+                identifiers={(DOMAIN, f"{entry_id}_{suffix}")},
+                name=name,
+                manufacturer="Victron Energy",
+                model=model,
+            )
+            .id
+        )
 
     entities: list[VictronModbusSensor] = []
     for description in ALL_SENSOR_DESCRIPTIONS:
